@@ -1,0 +1,92 @@
+digraph UML {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.35, ranksep=0.75, splines=true, bgcolor="white", pad=0.3];
+  node [shape=plaintext, fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=9, color="#33475b"];
+
+  Player [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#33475b">
+    <TR><TD BGCOLOR="#dbe6f0"><I>Player</I></TD></TR>
+    <TR><TD ALIGN="LEFT">- symbol_ : char</TD></TR>
+    <TR><TD ALIGN="LEFT">+ symbol() : char</TD></TR>
+    <TR><TD ALIGN="LEFT">+ name() : string  «pure virtual»</TD></TR>
+    <TR><TD ALIGN="LEFT">+ chooseMove(board) : int  «pure virtual»</TD></TR>
+    <TR><TD ALIGN="LEFT">+ ~Player() «virtual»</TD></TR></TABLE>>];
+
+  HumanPlayer [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#33475b">
+    <TR><TD BGCOLOR="#eef3f8">HumanPlayer</TD></TR>
+    <TR><TD ALIGN="LEFT">- name_ : string</TD></TR>
+    <TR><TD ALIGN="LEFT">- in_ : istream&amp;</TD></TR>
+    <TR><TD ALIGN="LEFT">- out_ : ostream&amp;</TD></TR>
+    <TR><TD ALIGN="LEFT">+ name() : string</TD></TR>
+    <TR><TD ALIGN="LEFT">+ chooseMove(board) : int</TD></TR></TABLE>>];
+
+  ComputerPlayer [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#33475b">
+    <TR><TD BGCOLOR="#eef3f8">ComputerPlayer</TD></TR>
+    <TR><TD ALIGN="LEFT">- label_ : string</TD></TR>
+    <TR><TD ALIGN="LEFT">- strategy_ : unique_ptr&lt;Strategy&gt;</TD></TR>
+    <TR><TD ALIGN="LEFT">+ name() : string</TD></TR>
+    <TR><TD ALIGN="LEFT">+ chooseMove(board) : int</TD></TR></TABLE>>];
+
+  Strategy [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#33475b">
+    <TR><TD BGCOLOR="#dbe6f0"><I>Strategy</I></TD></TR>
+    <TR><TD ALIGN="LEFT">+ chooseMove(board, me, opponent) : int  «pure virtual»</TD></TR>
+    <TR><TD ALIGN="LEFT">+ name() : string  «pure virtual»</TD></TR></TABLE>>];
+
+  RandomStrategy [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#33475b">
+    <TR><TD BGCOLOR="#eef3f8">RandomStrategy</TD></TR>
+    <TR><TD ALIGN="LEFT">- engine_ : mt19937</TD></TR>
+    <TR><TD ALIGN="LEFT">+ chooseMove(...) : int</TD></TR></TABLE>>];
+
+  BlockingStrategy [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#33475b">
+    <TR><TD BGCOLOR="#eef3f8">BlockingStrategy</TD></TR>
+    <TR><TD ALIGN="LEFT">- winningMove(board, mark) : int  «static»</TD></TR>
+    <TR><TD ALIGN="LEFT">+ chooseMove(...) : int</TD></TR></TABLE>>];
+
+  MinimaxStrategy [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#33475b">
+    <TR><TD BGCOLOR="#eef3f8">MinimaxStrategy</TD></TR>
+    <TR><TD ALIGN="LEFT">- minimax(board, me, opponent, myTurn, depth) : int</TD></TR>
+    <TR><TD ALIGN="LEFT">+ chooseMove(...) : int</TD></TR></TABLE>>];
+
+  Board [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#33475b">
+    <TR><TD BGCOLOR="#eef3f8">Board</TD></TR>
+    <TR><TD ALIGN="LEFT">- cells_ : array&lt;char, 9&gt;</TD></TR>
+    <TR><TD ALIGN="LEFT">+ reset() : void</TD></TR>
+    <TR><TD ALIGN="LEFT">+ isEmpty(cell) : bool</TD></TR>
+    <TR><TD ALIGN="LEFT">+ isFull() : bool</TD></TR>
+    <TR><TD ALIGN="LEFT">+ cellAt(cell) : char</TD></TR>
+    <TR><TD ALIGN="LEFT">+ placeMark(cell, mark) : void</TD></TR>
+    <TR><TD ALIGN="LEFT">+ winner() : char</TD></TR>
+    <TR><TD ALIGN="LEFT">+ isDraw() : bool</TD></TR>
+    <TR><TD ALIGN="LEFT">+ availableCells() : string</TD></TR></TABLE>>];
+
+  Game [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#33475b">
+    <TR><TD BGCOLOR="#eef3f8">Game</TD></TR>
+    <TR><TD ALIGN="LEFT">- board_ : Board</TD></TR>
+    <TR><TD ALIGN="LEFT">- playerX_ : unique_ptr&lt;Player&gt;</TD></TR>
+    <TR><TD ALIGN="LEFT">- playerO_ : unique_ptr&lt;Player&gt;</TD></TR>
+    <TR><TD ALIGN="LEFT">- xWins_ / oWins_ / draws_ : int</TD></TR>
+    <TR><TD ALIGN="LEFT">+ playRound() : void</TD></TR>
+    <TR><TD ALIGN="LEFT">+ playMatch() : void</TD></TR>
+    <TR><TD ALIGN="LEFT">+ winsOf(symbol) : int</TD></TR>
+    <TR><TD ALIGN="LEFT">+ draws() : int</TD></TR></TABLE>>];
+
+  GameError [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#33475b">
+    <TR><TD BGCOLOR="#f6e6e6">GameError : std::runtime_error</TD></TR></TABLE>>];
+  InvalidInputError [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#33475b">
+    <TR><TD BGCOLOR="#faf0f0">InvalidInputError</TD></TR></TABLE>>];
+  CellOccupiedError [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#33475b">
+    <TR><TD BGCOLOR="#faf0f0">CellOccupiedError</TD></TR></TABLE>>];
+  InputClosedError [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#33475b">
+    <TR><TD BGCOLOR="#faf0f0">InputClosedError</TD></TR></TABLE>>];
+
+  HumanPlayer -> Player [arrowhead=onormal, penwidth=1.2];
+  ComputerPlayer -> Player [arrowhead=onormal, penwidth=1.2];
+  RandomStrategy -> Strategy [arrowhead=onormal];
+  BlockingStrategy -> Strategy [arrowhead=onormal];
+  MinimaxStrategy -> Strategy [arrowhead=onormal];
+  ComputerPlayer -> Strategy [arrowhead=diamond, dir=both, style=dashed, xlabel=" owns "];
+  Game -> Board [arrowhead=diamond, dir=both, xlabel=" 1 "];
+  Game -> Player [arrowhead=diamond, dir=both, style=dashed, xlabel=" 2 "];
+  InvalidInputError -> GameError [arrowhead=onormal];
+  CellOccupiedError -> GameError [arrowhead=onormal];
+  InputClosedError -> GameError [arrowhead=onormal];
+}

@@ -1,0 +1,153 @@
+########## 1) Full game: Player vs Computer (Hard) ##########
+
+=== Tic-Tac-Toe (X-O) ===
+1) Player vs Player
+2) Player vs Computer
+Choose mode: 1) Easy (random)
+2) Medium (win or block)
+3) Hard (Minimax)
+Choose computer difficulty: Play as X (1) or O (2)? X moves first: 
+--- New round ---
+
+    1 | 2 | 3 
+  ---+---+---
+    4 | 5 | 6 
+  ---+---+---
+    7 | 8 | 9 
+
+
+Turn: You
+You (X), free cells: 1, 2, 3, 4, 5, 6, 7, 8, 9
+Enter cell number: 
+    X | 2 | 3 
+  ---+---+---
+    4 | 5 | 6 
+  ---+---+---
+    7 | 8 | 9 
+
+
+Turn: Computer - Hard (Minimax)
+
+    X | 2 | 3 
+  ---+---+---
+    4 | O | 6 
+  ---+---+---
+    7 | 8 | 9 
+
+
+Turn: You
+You (X), free cells: 2, 3, 4, 6, 7, 8, 9
+Enter cell number: 
+    X | 2 | X 
+  ---+---+---
+    4 | O | 6 
+  ---+---+---
+    7 | 8 | 9 
+
+
+Turn: Computer - Hard (Minimax)
+
+    X | O | X 
+  ---+---+---
+    4 | O | 6 
+  ---+---+---
+    7 | 8 | 9 
+
+
+Turn: You
+You (X), free cells: 4, 6, 7, 8, 9
+Enter cell number: 
+    X | O | X 
+  ---+---+---
+    4 | O | 6 
+  ---+---+---
+    7 | 8 | X 
+
+
+Turn: Computer - Hard (Minimax)
+
+    X | O | X 
+  ---+---+---
+    4 | O | 6 
+  ---+---+---
+    7 | O | X 
+
+Computer - Hard (Minimax) (O) wins!
+  Score - X: 0  |  O: 1  |  Draws: 0
+
+Play another round? (y/n): 
+Final score:
+  Score - X: 0  |  O: 1  |  Draws: 0
+Bye!
+
+########## 2) Full game: Player vs Player ##########
+
+=== Tic-Tac-Toe (X-O) ===
+1) Player vs Player
+2) Player vs Computer
+Choose mode: 
+--- New round ---
+
+    1 | 2 | 3 
+  ---+---+---
+    4 | 5 | 6 
+  ---+---+---
+    7 | 8 | 9 
+
+
+Turn: Player 1
+Player 1 (X), free cells: 1, 2, 3, 4, 5, 6, 7, 8, 9
+Enter cell number: 
+    X | 2 | 3 
+  ---+---+---
+    4 | 5 | 6 
+  ---+---+---
+    7 | 8 | 9 
+
+
+Turn: Player 2
+Player 2 (O), free cells: 2, 3, 4, 5, 6, 7, 8, 9
+Enter cell number: 
+    X | 2 | 3 
+  ---+---+---
+    4 | O | 6 
+  ---+---+---
+    7 | 8 | 9 
+
+
+Turn: Player 1
+Player 1 (X), free cells: 2, 3, 4, 6, 7, 8, 9
+Enter cell number: 
+    X | X | 3 
+  ---+---+---
+    4 | O | 6 
+  ---+---+---
+    7 | 8 | 9 
+
+
+Turn: Player 2
+Player 2 (O), free cells: 3, 4, 6, 7, 8, 9
+Enter cell number: 
+    X | X | 3 
+  ---+---+---
+    4 | O | O 
+  ---+---+---
+    7 | 8 | 9 
+
+
+Turn: Player 1
+Player 1 (X), free cells: 3, 4, 7, 8, 9
+Enter cell number: 
+    X | X | X 
+  ---+---+---
+    4 | O | O 
+  ---+---+---
+    7 | 8 | 9 
+
+Player 1 (X) wins!
+  Score - X: 1  |  O: 0  |  Draws: 0
+
+Play another round? (y/n): 
+Final score:
+  Score - X: 1  |  O: 0  |  Draws: 0
+Bye!

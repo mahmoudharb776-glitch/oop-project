@@ -1,0 +1,98 @@
+@startuml TicTacToe
+skinparam classAttributeIconSize 0
+skinparam monochrome false
+skinparam shadowing false
+hide empty members
+
+abstract class Player {
+  - symbol_ : char
+  + symbol() : char
+  + name() : string {abstract}
+  + chooseMove(board : const Board&) : int {abstract}
+  + ~Player()
+}
+
+class HumanPlayer {
+  - name_ : string
+  - in_ : istream&
+  - out_ : ostream&
+  + name() : string
+  + chooseMove(board : const Board&) : int
+}
+
+class ComputerPlayer {
+  - label_ : string
+  - strategy_ : unique_ptr<Strategy>
+  + name() : string
+  + chooseMove(board : const Board&) : int
+}
+
+abstract class Strategy {
+  + chooseMove(board : const Board&, me : char, opponent : char) : int {abstract}
+  + name() : string {abstract}
+}
+
+class RandomStrategy {
+  - engine_ : mt19937
+  + chooseMove(...) : int
+  + name() : string
+}
+
+class BlockingStrategy {
+  - winningMove(board : const Board&, mark : char) : int {static}
+  + chooseMove(...) : int
+  + name() : string
+}
+
+class MinimaxStrategy {
+  - minimax(board : Board, me : char, opponent : char, myTurn : bool, depth : int) : int {static}
+  + chooseMove(...) : int
+  + name() : string
+}
+
+class Board {
+  - cells_ : array<char, 9>
+  + reset() : void
+  + isEmpty(cell : int) : bool
+  + isFull() : bool
+  + cellAt(cell : int) : char
+  + placeMark(cell : int, mark : char) : void
+  + winner() : char
+  + isDraw() : bool
+  + availableCells() : string
+}
+
+class Game {
+  - board_ : Board
+  - playerX_ : unique_ptr<Player>
+  - playerO_ : unique_ptr<Player>
+  - xWins_ : int
+  - oWins_ : int
+  - draws_ : int
+  + playRound() : void
+  + playMatch() : void
+  + winsOf(symbol : char) : int
+  + draws() : int
+}
+
+class GameError {
+  + GameError(message : string)
+}
+class InvalidInputError
+class CellOccupiedError
+class InputClosedError
+
+Player <|-- HumanPlayer
+Player <|-- ComputerPlayer
+Strategy <|-- RandomStrategy
+Strategy <|-- BlockingStrategy
+Strategy <|-- MinimaxStrategy
+ComputerPlayer o-- Strategy : owns
+Game *-- Board : has
+Game o-- Player : plays
+HumanPlayer ..> Board : reads
+ComputerPlayer ..> Board : reads
+GameError <|-- InvalidInputError
+GameError <|-- CellOccupiedError
+GameError <|-- InputClosedError
+@enduml
