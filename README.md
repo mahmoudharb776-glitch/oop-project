@@ -84,15 +84,8 @@ clang++ -std=c++20 -Wall -Wextra -pedantic -Isrc tests/tests.cpp src/Board.cpp s
   هرمية أخطاء من `std::runtime_error`، واللعبة بتمسك `GameError` فبتتعامل مع كل الأخطاء
   بطريقة واحدة. → **Inheritance + Exception handling**.
 
-## من الشرائح لكود المشروع
-- Section 3: pointers و references و `const&` في معاملات الاستراتيجيات، والذاكرة الديناميكية
-  اللي `unique_ptr` بيديرها.
-- Section 4: `operator<<` للوحة، عشان `std::cout << board` تطبع الشبكة.
-- Section 5 و6: class و object، constructors، encapsulation، abstraction، inheritance،
-  polymorphism، والـ upcast من derived لـ base، والـ vtable اللي بتخلي النداء يروح للكلاس الصح.
-- Section 7: templates من خلال `std::unique_ptr<T>` و`std::make_unique<T>` و`std::array<char, 9>`.
-- Section 8: `static constexpr kSize/kCellCount`، ودوال `static` زي `winningMove` و`minimax`
-  اللي مش محتاجة كائن.
+  
+
 
 ## طريقة اللعب
 واجهة البرنامج بالإنجليزي (الكومنتات والشرح بالعربي) عشان تشتغل على أي تيرمنال ويندوز من
